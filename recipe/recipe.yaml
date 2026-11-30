@@ -2,8 +2,8 @@ schema_version: 1
 
 context:
   name: dartsim
-  version: "6.20.3"
-  build_number: 1
+  version: "6.20.4"
+  build_number: 0
 
 recipe:
   name: ${{ name|lower }}-split
@@ -11,7 +11,7 @@ recipe:
 
 source:
   - url: https://github.com/dartsim/dart/archive/v${{ version }}.tar.gz
-    sha256: da78699a52468ac0931a4e03026ad2ff8a6bb03da99a23ba3fa2f7c58ee85538
+    sha256: e8ea697477d15f2f2f4f6fb1f8c0a7461a416d05018df687f6d03f3fd50154c5
 build:
   number: ${{ build_number }}
 
