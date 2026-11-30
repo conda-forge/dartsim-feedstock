@@ -34,6 +34,8 @@ libode:
 - 0.16.6
 numpy:
 - '2'
+octomap:
+- '1.10'
 pin_run_as_build:
   python:
     min_pin: x.x
