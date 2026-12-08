@@ -18,9 +18,12 @@ source:
       - 1779.patch
       - boost-1.90.patch
       - eigen5.patch
+      # Find OctoMap 2, whose config rejects the 1.6.8 request, and link its
+      # namespaced target. Remove once a DART release finds OctoMap 2.
+      - octomap2.patch
 
 build:
-  number: 32
+  number: 33
   skip: win
 
 requirements:

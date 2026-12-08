@@ -34,6 +34,8 @@ libode:
 - 0.16.6
 lz4_c:
 - '1.11'
+octomap:
+- '2.0'
 target_platform:
 - linux-aarch64
 tinyxml2:
