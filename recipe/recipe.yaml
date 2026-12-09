@@ -111,7 +111,7 @@ outputs:
         - assimp
         - bullet-cpp
         - console_bridge
-        - eigen >=3.3.4,<5
+        - eigen-abi-devel
         - fcl
         - fmt
         - imgui <1.92
