@@ -3,7 +3,7 @@ schema_version: 1
 context:
   name: dartsim
   version: "6.20.4"
-  build_number: 0
+  build_number: 1
 
 recipe:
   name: ${{ name|lower }}-split
@@ -12,6 +12,10 @@ recipe:
 source:
   - url: https://github.com/dartsim/dart/archive/v${{ version }}.tar.gz
     sha256: e8ea697477d15f2f2f4f6fb1f8c0a7461a416d05018df687f6d03f3fd50154c5
+    patches:
+      # Find OctoMap 2, whose config rejects the 1.9.7 request, and link its
+      # namespaced target. Remove once a DART release finds OctoMap 2.
+      - octomap2.patch
 build:
   number: ${{ build_number }}
 
@@ -107,7 +111,7 @@ outputs:
         - assimp
         - bullet-cpp
         - console_bridge
-        - eigen >=3.3.4,<5
+        - eigen-abi-devel
         - fcl
         - fmt
         - imgui <1.92

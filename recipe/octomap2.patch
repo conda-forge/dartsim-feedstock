@@ -1,0 +1,36 @@
+--- a/cmake/DARTFindoctomap.cmake
++++ b/cmake/DARTFindoctomap.cmake
+@@ -6,14 +6,26 @@
+ #
+ # This file is provided under the "BSD-style" License
+ 
+-find_package(octomap 1.9.7 QUIET CONFIG)
++# OctoMap 2's config only accepts requests for 2.0.x, so look it up without a
++# version and check the minimum here instead.
++find_package(octomap QUIET CONFIG)
++if(octomap_FOUND AND octomap_VERSION VERSION_LESS 1.9.7)
++  set(octomap_FOUND FALSE)
++endif()
+ 
+ if(octomap_FOUND AND NOT TARGET octomap)
+   add_library(octomap INTERFACE IMPORTED)
+-  set_target_properties(
+-    octomap
+-    PROPERTIES
+-      INTERFACE_INCLUDE_DIRECTORIES "${OCTOMAP_INCLUDE_DIRS}"
+-      INTERFACE_LINK_LIBRARIES "${OCTOMAP_LIBRARIES}"
+-  )
++  if(TARGET octomap::octomap)
++    # OctoMap 2 exports only the namespaced target.
++    set_target_properties(
++      octomap PROPERTIES INTERFACE_LINK_LIBRARIES octomap::octomap
++    )
++  else()
++    set_target_properties(
++      octomap
++      PROPERTIES
++        INTERFACE_INCLUDE_DIRECTORIES "${OCTOMAP_INCLUDE_DIRS}"
++        INTERFACE_LINK_LIBRARIES "${OCTOMAP_LIBRARIES}"
++    )
++  endif()
+ endif()
