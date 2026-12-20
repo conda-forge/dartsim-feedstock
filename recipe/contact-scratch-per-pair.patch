@@ -1,0 +1,29 @@
+From 171ff17b99f760d0d1dd7caa1fb3a829d8dc5f4c Mon Sep 17 00:00:00 2001
+From: "Jeongseok (JS) Lee" <jslee02@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 15:39:58 +0000
+Subject: [PATCH] Retain contact scratch capacity per object pair
+
+Backport of the dart/collision/dart/DARTCollisionDetector.cpp change in
+https://github.com/dartsim/dart/pull/3998 (171ff17b99). The pending-contact
+buffers hold one object pair at a time, but were reserved to the total
+contact count, so a new contact-count peak allocated even though the
+per-pair capacity was already enough.
+---
+ dart/collision/dart/DARTCollisionDetector.cpp | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/dart/collision/dart/DARTCollisionDetector.cpp b/dart/collision/dart/DARTCollisionDetector.cpp
+--- a/dart/collision/dart/DARTCollisionDetector.cpp
++++ b/dart/collision/dart/DARTCollisionDetector.cpp
+@@ -690,10 +690,9 @@ void attachCachedContactImpulses(
+   native::PersistentManifold* manifold = nullptr;
+   auto& pendingContactIndices = engineState.pendingContactIndicesScratch;
+   auto& pendingLocalPoints = engineState.pendingLocalPointsScratch;
++  // These buffers hold one object pair and retain its capacity between calls.
+   pendingContactIndices.clear();
+   pendingLocalPoints.clear();
+-  pendingContactIndices.reserve(result->getNumContacts());
+-  pendingLocalPoints.reserve(result->getNumContacts());
+ 
+   auto flushPair = [&]() {
+     if (!manifold || pendingContactIndices.empty())

@@ -16,6 +16,11 @@ source:
       # Find OctoMap 2, whose config rejects the 1.9.7 request, and link its
       # namespaced target. Remove once a DART release finds OctoMap 2.
       - octomap2.patch
+      # Keep the contact scratch sized per object pair, as upstream main does
+      # since https://github.com/dartsim/dart/pull/3998. Without it, a new
+      # contact-count peak after warm-up allocates and fails the StepAllocation
+      # test on linux-aarch64. Remove once a 6.20.x release includes it.
+      - contact-scratch-per-pair.patch
 build:
   number: ${{ build_number }}
 
