@@ -2,8 +2,8 @@ schema_version: 1
 
 context:
   name: dartsim
-  version: "6.20.4"
-  build_number: 1
+  version: "6.20.5"
+  build_number: 0
 
 recipe:
   name: ${{ name|lower }}-split
@@ -11,11 +11,16 @@ recipe:
 
 source:
   - url: https://github.com/dartsim/dart/archive/v${{ version }}.tar.gz
-    sha256: e8ea697477d15f2f2f4f6fb1f8c0a7461a416d05018df687f6d03f3fd50154c5
+    sha256: cc34e9c504d934e5b86ed36307d2c7b19abd33be64168e21122e49501af310ea
     patches:
       # Find OctoMap 2, whose config rejects the 1.9.7 request, and link its
       # namespaced target. Remove once a DART release finds OctoMap 2.
       - octomap2.patch
+      # Keep the contact scratch sized per object pair, as upstream main does
+      # since https://github.com/dartsim/dart/pull/3998. Without it, a new
+      # contact-count peak after warm-up allocates and fails the StepAllocation
+      # test on linux-aarch64. Remove once a 6.20.x release includes it.
+      - contact-scratch-per-pair.patch
 build:
   number: ${{ build_number }}
 
