@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: dartsim
-  version: "6.20.5"
+  version: "6.20.6"
   build_number: 0
 
 recipe:
@@ -11,7 +11,7 @@ recipe:
 
 source:
   - url: https://github.com/dartsim/dart/archive/v${{ version }}.tar.gz
-    sha256: cc34e9c504d934e5b86ed36307d2c7b19abd33be64168e21122e49501af310ea
+    sha256: a26910c9cad076854b4da019965351ef9fc1d51a1cbf39af072f586c73572204
     patches:
       # Find OctoMap 2, whose config rejects the 1.9.7 request, and link its
       # namespaced target. Remove once a DART release finds OctoMap 2.
