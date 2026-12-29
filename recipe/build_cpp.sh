@@ -44,10 +44,8 @@ if [ ${target_platform} != "linux-ppc64le" ]; then
   if [[ "${CONDA_BUILD_CROSS_COMPILATION:-}" != "1" || "${CROSSCOMPILING_EMULATOR}" != "" ]]; then
     # test_SoftFootSimbiconPushSweep (also skipped by upstream's FreeBSD CI)
     # measures soft 4000 N vs rigid 8000 N with conda-forge's deps and fails
-    # its soft >= rigid claim. UNIT_examples_demos_DisplaySettings tests the
-    # unpackaged demos app and expects ImGui >=1.92 while this recipe pins
-    # imgui <1.92.
-    CTEST_EXCLUDE="test_SoftFootSimbiconPushSweep|UNIT_examples_demos_DisplaySettings"
+    # its soft >= rigid claim.
+    CTEST_EXCLUDE="test_SoftFootSimbiconPushSweep"
     # On macOS the resting sphere-on-plane regression test (test_Issue1184)
     # settles ~5e-7 over its 1e-3 resting-height tolerance: the steady-state
     # contact penetration sits exactly on the bound and macOS FP tips it just
@@ -56,6 +54,10 @@ if [ ${target_platform} != "linux-ppc64le" ]; then
     # Upstream: https://github.com/dartsim/dart/issues/1184
     if [[ "${target_platform}" == osx-* ]]; then
       CTEST_EXCLUDE+="|test_Issue1184"
+      # The demos' GUI scaling test shuts ImGui's OpenGL backend down without an
+      # OpenGL context; since ImGui 1.92 that frees textures, which crashes in
+      # macOS's OpenGL. DART itself never calls the shutdown function.
+      CTEST_EXCLUDE+="|UNIT_examples_demos_DisplaySettings"
     fi
     # On linux-aarch64 FP tips two tolerance checks over, while both pass on
     # linux-64 and osx-arm64: test_SplitImpulse's

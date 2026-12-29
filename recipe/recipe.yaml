@@ -3,7 +3,7 @@ schema_version: 1
 context:
   name: dartsim
   version: "6.20.6"
-  build_number: 0
+  build_number: 1
 
 recipe:
   name: ${{ name|lower }}-split
@@ -48,7 +48,7 @@ outputs:
         - eigen-abi-devel
         - fcl
         - fmt
-        - imgui <1.92
+        - imgui >=1.92
         - libboost-devel
         - if: linux
           then: libgl-devel
@@ -119,7 +119,7 @@ outputs:
         - eigen-abi-devel
         - fcl
         - fmt
-        - imgui <1.92
+        - imgui >=1.92
         - libboost-devel
         - if: linux
           then: libgl-devel
